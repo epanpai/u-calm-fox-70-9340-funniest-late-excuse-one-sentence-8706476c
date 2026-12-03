@@ -42,6 +42,9 @@ def main() -> int:
         print(f"entry is {len(text)} characters, over the 199 limit",
               file=sys.stderr)
         return 1
+    if any(ord(ch) < 0x20 and ch not in "\t" for ch in text):
+        print("entry contains a control character", file=sys.stderr)
+        return 1
     text.encode("utf-8")  # raises if not encodable as UTF-8
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
